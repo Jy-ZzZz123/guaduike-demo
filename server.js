@@ -186,6 +186,18 @@ function createServer(options = {}) {
     }
 
     if (req.method === 'GET' || req.method === 'HEAD') {
+      if (store.state.demoMode && !u.searchParams.get('token')) {
+        if (pathname === '/' || pathname === '' || pathname === '/family' || pathname === '/family/' || pathname === '/family.html') {
+          res.writeHead(302, { location: '/family?token=demo-member-admin', 'cache-control': 'no-store' });
+          res.end();
+          return;
+        }
+        if (pathname === '/elder' || pathname === '/elder/' || pathname === '/elder.html') {
+          res.writeHead(302, { location: '/elder?token=demo-elder-001', 'cache-control': 'no-store' });
+          res.end();
+          return;
+        }
+      }
       if (serveStatic(req, res, pathname)) return;
     }
 
