@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<meta name="format-detection" content="telephone=no">
+<title>挂对科 · 老人大字极简版</title>
+<link rel="manifest" href="/public/manifest.webmanifest">
+<link rel="icon" href="/v5-assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/public/elder/elder.css">
+</head>
+<body>
+<div class="app" id="app">
+  <header class="topbar" id="topbar">
+    <span class="topbar__text" id="elderHeader">载入中</span>
+  </header>
+
+  <main class="grid" id="grid">
+    <button type="button" class="tile tile--listen" id="btnListen" aria-label="听一遍 今天的提醒">
+      <span class="tile__ico" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="52" height="52"><path d="M8 18h9l11-9v30l-11-9H8z" fill="#ffffff"/><path d="M33 17a10 10 0 0 1 0 14M38 12a17 17 0 0 1 0 24" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/></svg>
+      </span>
+      <span class="tile__body">
+        <span class="tile__main">听一遍</span>
+        <span class="tile__sub">今天的提醒</span>
+      </span>
+    </button>
+
+    <button type="button" class="tile tile--lost" id="btnLost" aria-label="问 路 我找不到">
+      <span class="tile__ico" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="52" height="52"><path d="M8 24h28M26 12l12 12-12 12" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="tile__body">
+        <span class="tile__main">问 路</span>
+        <span class="tile__sub">我找不到</span>
+      </span>
+    </button>
+
+    <button type="button" class="tile tile--call" id="btnCall" aria-label="紧急呼叫家人 连按 3 次防误触">
+      <span class="tile__progress" id="callProgress" aria-hidden="true"></span>
+      <span class="tile__ico" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="52" height="52"><path d="M13 10h6l3 8-4 3a20 20 0 0 0 9 9l3-4 8 3v6a4 4 0 0 1-4 4C19 39 9 29 9 14a4 4 0 0 1 4-4z" fill="#ffffff"/></svg>
+      </span>
+      <span class="tile__body">
+        <span class="tile__main">紧急呼叫家人</span>
+        <span class="tile__sub" id="callSubtext" aria-live="polite">连按 3 次防误触</span>
+      </span>
+    </button>
+  </main>
+
+  <button type="button" class="anban-fab" id="anbanFab" aria-label="说一句 一句话托付家人">
+    <span class="anban-fab__circle" aria-hidden="true">
+      <svg class="anban-badge-svg" viewBox="0 0 64 64" width="38" height="38">
+        <path d="M32 5L52 13V30C52 44.5 42.6 54.4 32 59C21.4 54.4 12 44.5 12 30V13L32 5Z" fill="#0F766E" stroke="#FCD34D" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M32 10L47 16V29.5C47 40.8 40 48.6 32 52.8C24 48.6 17 40.8 17 29.5V16L32 10Z" fill="#115E59"/>
+        <path d="M26.5 23.5C23.5 23.5 21 26 21 29.2C21 35 28 39.2 32 42.2C36 39.2 43 35 43 29.2C43 26 40.5 23.5 37.5 23.5C35.2 23.5 33.2 24.8 32 26.7C30.8 24.8 28.8 23.5 26.5 23.5Z" fill="#F59E0B" stroke="#FEF3C7" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M23.5 31.5C26 34.5 29 36 32 36C35 36 38 34.5 40.5 31.5" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="32" cy="17.5" r="2.8" fill="#FDE68A"/>
+      </svg>
+    </span>
+    <span class="anban-fab__copy">
+      <span class="anban-fab__label">说一句</span>
+      <span class="anban-fab__sub">一句话托付家人</span>
+    </span>
+    <span class="anban-fab__arrow" aria-hidden="true">›</span>
+  </button>
+
+  <footer class="receipt" id="receiptBar" aria-live="polite">
+    <span class="receipt__text" id="receiptText">准备好了</span>
+  </footer>
+</div>
+
+<a id="nativeDialLink" href="tel:" hidden aria-hidden="true" tabindex="-1"></a>
+
+<!-- 白底黑字全屏问路卡 -->
+<div class="overlay overlay--lost" id="lostOverlay" role="dialog" aria-modal="true" aria-labelledby="lostHeadline" hidden>
+  <div class="lostcard">
+    <h1 class="lostcard__h1" id="lostHeadline">我找不到路</h1>
+    <p class="lostcard__h2">请帮我看看怎么走</p>
+    <div class="lostcard__box" id="lostVisitBox">
+      <div class="lostcard__meta">
+        <p class="lostcard__hospital" id="lostHospital" hidden></p>
+        <p class="lostcard__dept" id="lostDept">暂未填写科室</p>
+        <p class="lostcard__floor" id="lostFloor"></p>
+        <p class="lostcard__time" id="lostTime" hidden></p>
+      </div>
+      <div class="lostcard__routebox" id="lostRouteBox">
+        <p class="lostcard__route" id="lostRouteText">正在载入路线指引...</p>
+      </div>
+    </div>
+    <div class="lostcard__actions">
+      <button type="button" class="ovbtn ovbtn--ar" id="lostArBtn">开启 AR 实景导航</button>
+      <button type="button" class="ovbtn ovbtn--speak" id="lostSpeakBtn">点这里念出来</button>
+      <button type="button" class="ovbtn ovbtn--close" id="lostCloseBtn">[ 关 闭 ]</button>
+    </div>
+  </div>
+</div>
+
+<!-- 全屏模拟 AR 实景导航层 -->
+<div class="overlay overlay--ar" id="arOverlay" role="dialog" aria-modal="true" aria-label="AR 实景导航" hidden>
+  <div class="ar-stage" id="arStage">
+    <video class="ar-stage__video" id="arVideo" autoplay playsinline muted hidden></video>
+    <div class="ar-stage__scene" id="arFallbackScene" aria-hidden="true">
+      <svg class="ar-scene-svg" viewBox="0 0 540 960" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="arCeiling" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#E2E8F0"/>
+            <stop offset="100%" stop-color="#CBD5E1"/>
+          </linearGradient>
+          <linearGradient id="arWallL" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#F8FAFC"/>
+            <stop offset="100%" stop-color="#DBEAFE"/>
+          </linearGradient>
+          <linearGradient id="arWallR" x1="1" y1="0" x2="0" y2="0">
+            <stop offset="0%" stop-color="#F8FAFC"/>
+            <stop offset="100%" stop-color="#DBEAFE"/>
+          </linearGradient>
+          <linearGradient id="arFloor" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#94A3B8"/>
+            <stop offset="45%" stop-color="#CBD5E1"/>
+            <stop offset="100%" stop-color="#E2E8F0"/>
+          </linearGradient>
+          <linearGradient id="arStrip" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#059669"/>
+            <stop offset="100%" stop-color="#047857"/>
+          </linearGradient>
+        </defs>
+        <polygon points="0,0 540,0 385,290 155,290" fill="url(#arCeiling)"/>
+        <polygon points="0,0 155,290 155,540 0,960" fill="url(#arWallL)"/>
+        <polygon points="540,0 385,290 385,540 540,960" fill="url(#arWallR)"/>
+        <rect x="155" y="290" width="230" height="250" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+        <polygon points="155,540 385,540 540,960 0,960" fill="url(#arFloor)"/>
+
+        <!-- 天花板吸顶灯 -->
+        <polygon points="210,36 330,36 312,86 228,86" fill="#FFFFFF" opacity="0.95"/>
+        <polygon points="222,126 318,126 306,162 234,162" fill="#FFFFFF" opacity="0.9"/>
+        <polygon points="234,196 306,196 298,220 242,220" fill="#FFFFFF" opacity="0.85"/>
+
+        <!-- 透视地砖辅助线 -->
+        <line x1="270" y1="540" x2="270" y2="960" stroke="#94A3B8" stroke-width="2" opacity="0.45"/>
+        <line x1="212" y1="540" x2="60" y2="960" stroke="#94A3B8" stroke-width="2" opacity="0.5"/>
+        <line x1="328" y1="540" x2="480" y2="960" stroke="#94A3B8" stroke-width="2" opacity="0.5"/>
+        <line x1="128" y1="610" x2="412" y2="610" stroke="#94A3B8" stroke-width="2" opacity="0.5"/>
+        <line x1="88" y1="710" x2="452" y2="710" stroke="#94A3B8" stroke-width="2" opacity="0.45"/>
+        <line x1="38" y1="830" x2="502" y2="830" stroke="#94A3B8" stroke-width="2" opacity="0.45"/>
+
+        <!-- 院内绿色地面引导带 -->
+        <polygon points="244,540 296,540 356,960 184,960" fill="url(#arStrip)" opacity="0.9"/>
+        <polyline points="232,870 270,828 308,870" fill="none" stroke="#FDE047" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <polyline points="242,760 270,726 298,760" fill="none" stroke="#FDE047" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+        <polyline points="250,664 270,638 290,664" fill="none" stroke="#FDE047" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.82"/>
+
+        <!-- 两侧诊室门与扶手 -->
+        <polygon points="18,240 86,294 86,620 18,750" fill="#DBEAFE" stroke="#60A5FA" stroke-width="3"/>
+        <polygon points="104,310 138,338 138,540 104,602" fill="#BFDBFE" stroke="#60A5FA" stroke-width="2"/>
+        <polygon points="522,240 454,294 454,620 522,750" fill="#DBEAFE" stroke="#60A5FA" stroke-width="3"/>
+        <polygon points="436,310 402,338 402,540 436,602" fill="#BFDBFE" stroke="#60A5FA" stroke-width="2"/>
+        <line x1="0" y1="628" x2="155" y2="478" stroke="#0F766E" stroke-width="10" stroke-linecap="round"/>
+        <line x1="540" y1="628" x2="385" y2="478" stroke="#0F766E" stroke-width="10" stroke-linecap="round"/>
+
+        <!-- 远端诊室拱门 -->
+        <rect x="218" y="388" width="104" height="152" rx="6" fill="#1E40AF" opacity="0.25"/>
+        <rect x="228" y="398" width="84" height="142" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+
+        <!-- 走廊吊牌 -->
+        <line x1="205" y1="228" x2="205" y2="278" stroke="#334155" stroke-width="4"/>
+        <line x1="335" y1="228" x2="335" y2="278" stroke="#334155" stroke-width="4"/>
+        <rect x="165" y="274" width="210" height="58" rx="10" fill="#0F766E" stroke="#FFFFFF" stroke-width="4"/>
+        <text id="arSceneSign" x="270" y="312" text-anchor="middle" fill="#FFFFFF" font-size="22" font-weight="800" font-family="system-ui, Microsoft YaHei, sans-serif">1楼 全科医学</text>
+      </svg>
+    </div>
+    <div class="ar-scrim" aria-hidden="true"></div>
+  </div>
+
+  <div class="ar-top">
+    <div class="ar-top__info">
+      <span class="ar-badge" id="arCameraBadge">院内实景模拟视图</span>
+      <p class="ar-dest" id="arDestLabel">目标科室</p>
+    </div>
+    <button type="button" class="ar-close-btn" id="arCloseBtn">关闭导航</button>
+  </div>
+
+  <div class="ar-hud">
+    <span class="ar-step-pill" id="arStepBadge">第 1 / 4 步</span>
+    <div class="ar-arrow-box" id="arArrowBox" aria-hidden="true">
+      <svg id="arIconStraight" viewBox="0 0 120 120" width="112" height="112">
+        <path d="M60 14L18 60h26v46h32V60h26z" fill="#FACC15" stroke="#111827" stroke-width="6" stroke-linejoin="round"/>
+      </svg>
+      <svg id="arIconLeft" viewBox="0 0 120 120" width="112" height="112" hidden>
+        <path d="M16 50l42-34v22h40v64H72V62H58v22z" fill="#FACC15" stroke="#111827" stroke-width="6" stroke-linejoin="round"/>
+      </svg>
+      <svg id="arIconRight" viewBox="0 0 120 120" width="112" height="112" hidden>
+        <path d="M104 50L62 16v22H22v64h26V62h14v22z" fill="#FACC15" stroke="#111827" stroke-width="6" stroke-linejoin="round"/>
+      </svg>
+      <svg id="arIconElevator" viewBox="0 0 120 120" width="112" height="112" hidden>
+        <rect x="20" y="16" width="80" height="88" rx="12" fill="#0F766E" stroke="#FACC15" stroke-width="7"/>
+        <path d="M44 48l16-18 16 18H44zm0 24l16 18 16-18H44z" fill="#FACC15"/>
+      </svg>
+      <svg id="arIconArrive" viewBox="0 0 120 120" width="112" height="112" hidden>
+        <circle cx="60" cy="60" r="46" fill="#16A34A" stroke="#FFFFFF" stroke-width="7"/>
+        <path d="M36 62l16 16 34-36" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <p class="ar-distance" id="arDistanceText">直行 30 米</p>
+    <p class="ar-instruction" id="arInstructionText"></p>
+    <div class="ar-dots" id="arStepDots" aria-hidden="true"></div>
+  </div>
+
+  <div class="ar-dock">
+    <div class="ar-nav-row">
+      <button type="button" class="ar-btn ar-btn--step" id="arPrevBtn">上一步</button>
+      <button type="button" class="ar-btn ar-btn--step ar-btn--next" id="arNextBtn">下一步</button>
+    </div>
+    <div class="ar-route-bar">
+      <p class="ar-route-bar__text" id="arRouteText"></p>
+      <button type="button" class="ar-btn ar-btn--speak" id="arSpeakRouteBtn">念路线</button>
+    </div>
+  </div>
+</div>
+
+<!-- 全屏挂对科暖心管家：一句话托付 + 暖心单卡回执 -->
+<div class="overlay overlay--anban" id="anbanOverlay" role="dialog" aria-modal="true" aria-labelledby="anbanTitle" hidden>
+  <header class="anban-head">
+    <div class="anban-head__brand">
+      <span class="anban-head__badge" aria-hidden="true">
+        <svg class="anban-badge-svg" viewBox="0 0 64 64" width="44" height="44">
+          <path d="M32 5L52 13V30C52 44.5 42.6 54.4 32 59C21.4 54.4 12 44.5 12 30V13L32 5Z" fill="#0F766E" stroke="#FCD34D" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M32 10L47 16V29.5C47 40.8 40 48.6 32 52.8C24 48.6 17 40.8 17 29.5V16L32 10Z" fill="#115E59"/>
+          <path d="M26.5 23.5C23.5 23.5 21 26 21 29.2C21 35 28 39.2 32 42.2C36 39.2 43 35 43 29.2C43 26 40.5 23.5 37.5 23.5C35.2 23.5 33.2 24.8 32 26.7C30.8 24.8 28.8 23.5 26.5 23.5Z" fill="#F59E0B" stroke="#FEF3C7" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M23.5 31.5C26 34.5 29 36 32 36C35 36 38 34.5 40.5 31.5" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="32" cy="17.5" r="2.8" fill="#FDE68A"/>
+        </svg>
+      </span>
+      <div class="anban-head__meta">
+        <h2 class="anban-head__title" id="anbanTitle">挂对科 · 暖心管家</h2>
+        <p class="anban-head__sub">一句话托付家人</p>
+      </div>
+    </div>
+    <button type="button" class="anban-close-btn" id="anbanCloseBtn">关闭</button>
+  </header>
+
+  <div class="anban-bar">
+    <p class="anban-bar__note" id="anbanDisclaimer">仅作健康科普与就医参考，不替代医生面诊</p>
+  </div>
+
+  <main class="anban-stage">
+    <!-- 一句话托付入口区 -->
+    <section class="anban-composer" id="anbanComposer" aria-label="发起托付">
+      <div class="anban-intro">
+        <p class="anban-intro__title">想告诉家人什么事？</p>
+        <p class="anban-intro__sub">按一下说话，或直接点下面大按钮</p>
+      </div>
+
+      <p class="anban-voice-hint" id="anbanVoiceHint" aria-live="polite" hidden></p>
+
+      <button type="button" class="anban-voice-btn" id="anbanVoiceBtn">
+        <span class="anban-voice-btn__ico" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="32" height="32"><rect x="17" y="6" width="14" height="22" rx="7" fill="#ffffff"/><path d="M12 22a12 12 0 0 0 24 0M24 34v8M16 42h16" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/></svg>
+        </span>
+        <span id="anbanVoiceBtnText">按住说话 / 说一句托付家人</span>
+      </button>
+
+      <div class="anban-quick-list" id="anbanQuickGrid">
+        <button type="button" class="anban-quick-btn" data-text="药快吃完了，告诉家人" data-intent="booking_sync">
+          <span class="anban-quick-btn__ico" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="30" height="30"><rect x="10" y="14" width="28" height="20" rx="10" fill="none" stroke="#0F766E" stroke-width="4"/><line x1="24" y1="14" x2="24" y2="34" stroke="#F59E0B" stroke-width="4"/></svg>
+          </span>
+          <span class="anban-quick-btn__text">药快吃完了，告诉家人</span>
+        </button>
+        <button type="button" class="anban-quick-btn" data-text="想去附近医院看看" data-intent="booking_sync">
+          <span class="anban-quick-btn__ico" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="30" height="30"><rect x="8" y="10" width="32" height="30" rx="6" fill="none" stroke="#0F766E" stroke-width="4"/><path d="M24 18v14M17 25h14" stroke="#F59E0B" stroke-width="4.5" stroke-linecap="round"/></svg>
+          </span>
+          <span class="anban-quick-btn__text">想去附近医院看看</span>
+        </button>
+        <button type="button" class="anban-quick-btn" data-text="去医院怎么走" data-intent="route_sync">
+          <span class="anban-quick-btn__ico" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="30" height="30"><path d="M10 24h24M24 14l10 10-10 10" fill="none" stroke="#0F766E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="anban-quick-btn__text">去医院怎么走</span>
+        </button>
+        <button type="button" class="anban-quick-btn" data-text="怎么给家人打电话" data-intent="product_guide">
+          <span class="anban-quick-btn__ico" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="30" height="30"><path d="M14 11h5l3 7-3.5 2.5a18 18 0 0 0 8.5 8.5L29.5 25.5l7 3v5a4 4 0 0 1-4 4C19 37.5 10.5 29 10.5 15a4 4 0 0 1 3.5-4z" fill="none" stroke="#0F766E" stroke-width="4" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="anban-quick-btn__text">怎么给家人打电话</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 暖心单卡回执区（严格单卡，不渲染聊天气泡流） -->
+    <section class="anban-receipt-view" id="anbanReceipt" aria-live="polite" hidden>
+      <div class="anban-card" id="anbanCard">
+        <div class="anban-card__top">
+          <span class="anban-card__badge" id="anbanCardBadge">挂对科回执</span>
+          <span class="anban-card__query" id="anbanCardQuery"></span>
+        </div>
+
+        <p class="anban-card__text" id="anbanReceiptText">正在替您整理托付，请稍等一下...</p>
+
+        <div class="anban-status-strip" id="anbanProposalStatus" hidden>
+          <span class="anban-status-strip__ico" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="24" height="24"><circle cx="16" cy="16" r="14" fill="#0F766E"/><path d="M9.5 16.5l4.2 4.2 8.8-9" fill="none" stroke="#FCD34D" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="anban-status-strip__text">已替您整理好托付给家人，家人确认后马上通知您</span>
+        </div>
+
+        <div class="anban-direct-actions" id="anbanDirectActions" hidden>
+          <button type="button" class="ovbtn ovbtn--ar" id="anbanRouteBtn" hidden>看路线 / 开 AR 导航</button>
+          <button type="button" class="ovbtn ovbtn--call120" id="anbanCallBtn" hidden>立即呼叫家人</button>
+        </div>
+
+        <div class="anban-hosp-list" id="anbanHospitals" hidden></div>
+      </div>
+
+      <div class="anban-card-actions">
+        <div class="anban-audio-row">
+          <button type="button" class="anban-action-btn anban-action-btn--speak" id="anbanReplayBtn" disabled>再听一遍</button>
+          <button type="button" class="anban-action-btn anban-action-btn--stop" id="anbanStopSpeakBtn">停止播报</button>
+        </div>
+        <button type="button" class="anban-action-btn anban-action-btn--again" id="anbanAgainBtn">再说一句</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- 家属批复确认回执全屏卡（收到 SSE reminder.banner source=anban_proposal_approved 时弹出） -->
+<div class="overlay overlay--approved" id="approvedOverlay" role="dialog" aria-modal="true" aria-labelledby="approvedTitle" hidden>
+  <div class="approved-card">
+    <div class="approved-card__head">
+      <span class="approved-card__badge" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="44" height="44">
+          <path d="M32 5L52 13V30C52 44.5 42.6 54.4 32 59C21.4 54.4 12 44.5 12 30V13L32 5Z" fill="#0F766E" stroke="#FCD34D" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M22 32l7 7 14-15" fill="none" stroke="#FDE68A" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <div>
+        <p class="approved-card__tag" id="approvedTag">挂对科暖心通知</p>
+        <h2 class="approved-card__title" id="approvedTitle">家人已确认安排</h2>
+      </div>
+    </div>
+    <p class="approved-card__text" id="approvedText"></p>
+    <p class="approved-card__meta" id="approvedMeta" hidden></p>
+    <div class="approved-card__actions">
+      <button type="button" class="ovbtn ovbtn--ar" id="approvedRouteBtn">查看新路线</button>
+      <button type="button" class="ovbtn ovbtn--replay" id="approvedReplayBtn">再听一遍</button>
+      <button type="button" class="ovbtn ovbtn--confirm" id="approvedCloseBtn">我知道了</button>
+      <button type="button" class="ovbtn ovbtn--seen" id="approvedSeenBtn" hidden>先知道了</button>
+    </div>
+  </div>
+</div>
+
+<!-- 用药播报确认全屏卡（收到家属端 reminder.banner 时弹出） -->
+<div class="overlay overlay--med" id="medOverlay" role="dialog" aria-modal="true" aria-labelledby="medOverlayTitle" hidden>
+  <div class="medcard">
+    <p class="medcard__tag">家人提醒您</p>
+    <h2 class="medcard__title" id="medOverlayTitle">用药核对</h2>
+    <p class="medcard__text" id="medOverlayText"></p>
+    <div class="medcard__actions">
+      <button type="button" class="ovbtn ovbtn--confirm" id="medConfirmBtn">我知道了</button>
+      <button type="button" class="ovbtn ovbtn--speak" id="medReplayBtn">再听一遍</button>
+    </div>
+  </div>
+</div>
+
+<!-- 高对比通话全屏遮罩层（响铃 / 已接听 / 5秒未接120卡） -->
+<div class="overlay overlay--call" id="callOverlay" role="dialog" aria-modal="true" aria-label="通话状态" hidden>
+  <div class="callcard" id="callStateRinging" hidden>
+    <p class="callcard__tag">正在呼叫家人</p>
+    <h2 class="callcard__title" id="callRingTitle">正在叫 家人...</h2>
+    <p class="callcard__countdown" id="callCountdown">5</p>
+    <p class="callcard__hint" id="callRingHint">演示倒计时 5 秒 · 真实使用可设更长</p>
+    <a class="ovbtn ovbtn--confirm" id="callDialFamilyBtn" href="tel:" hidden>直接电话拨打家人</a>
+    <button type="button" class="ovbtn ovbtn--close" id="callCancelBtn">[ 取消呼叫 ]</button>
+  </div>
+
+  <div class="callcard callcard--answered" id="callStateAnswered" hidden>
+    <p class="callcard__tag callcard__tag--ok">通话已接通</p>
+    <h2 class="callcard__title" id="callAnsTitle">家人 已接听，正在听你说</h2>
+    <div class="callcard__booking" id="callBookingBox" hidden>
+      <p class="callcard__booking-main" id="callBookingText"></p>
+      <p class="callcard__booking-sub" id="callBookingDetail" hidden></p>
+    </div>
+    <a class="ovbtn ovbtn--second" id="callAnsweredDialBtn" href="tel:" hidden>再次系统拨号</a>
+    <button type="button" class="ovbtn ovbtn--close" id="callHangupBtn">[ 挂断 / 关闭 ]</button>
+  </div>
+
+  <div class="callcard callcard--missed" id="callStateMissed" hidden>
+    <h2 class="callcard__missed-title">家属暂时没接</h2>
+    <a class="ovbtn ovbtn--call120 ovbtn--giant" id="call120Btn" href="tel:120">拨打 120</a>
+    <p class="callcard__hint">请轻点拨打 120 · 系统不会静默自动外呼</p>
+    <a class="ovbtn ovbtn--second" id="callSecondBtn" href="tel:" hidden>拨打第二联系人</a>
+    <div class="soscard__box">
+      <p class="soscard__row" id="callMissedAddress"></p>
+    </div>
+    <button type="button" class="ovbtn ovbtn--close" id="callMissedCloseBtn">[ 关闭 ]</button>
+  </div>
+</div>
+
+<!-- 链接失效 -->
+<div class="overlay overlay--revoked" id="revokedOverlay" role="dialog" aria-modal="true" hidden>
+  <div class="lostcard">
+    <h2 class="lostcard__h2">这个链接已经不能用了</h2>
+    <p class="lostcard__note">请让家人重新发一次链接。紧急情况请直接拨打 120。</p>
+    <a class="ovbtn ovbtn--call120" href="tel:120">拨打 120</a>
+  </div>
+</div>
+
+<script src="/public/shared/api.js"></script>
+<script src="/public/shared/sse-client.js"></script>
+<script src="/public/shared/audio-player.js"></script>
+<script src="/public/elder/elder.js"></script>
+</body>
+</html>

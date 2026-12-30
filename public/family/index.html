@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FAF7F2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>挂对科 · 家属端</title>
+<link rel="manifest" href="/public/manifest.webmanifest">
+<link rel="icon" href="/v5-assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/public/shared/ui.css">
+<link rel="stylesheet" href="/public/family/family.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="bar">
+    <div class="bar__who">
+      <span class="bar__avatar" id="elderInitial" aria-hidden="true">王</span>
+      <div class="bar__text">
+        <b id="elderName">妈妈</b>
+        <small id="conn" role="status">正在同步</small>
+      </div>
+    </div>
+    <div class="bar__acts" id="barActions">
+      <span class="bar__ai-slot" id="aiHeaderSlot"></span>
+      <a class="bar__sos" href="tel:120" aria-label="急救，拨打 120">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="ico-fill" d="M6.9 10.6a14.4 14.4 0 0 0 6.5 6.5l1.9-1.9c.3-.3.8-.4 1.2-.2 1 .4 2.1.6 3.2.6.6 0 1 .4 1 1v2.9c0 .6-.4 1-1 1A16.5 16.5 0 0 1 3.4 4.3c0-.6.4-1 1-1h2.9c.6 0 1 .4 1 1 0 1.1.2 2.2.6 3.2.1.4 0 .9-.3 1.2l-1.7 1.9z"/>
+          <path d="M14.5 5.2a4.6 4.6 0 0 1 4.3 4.3M14.5 8.2a1.8 1.8 0 0 1 1.3 1.3" stroke-width="1.8"/>
+        </svg>
+        <span>急救 120</span>
+      </a>
+    </div>
+  </header>
+
+  <div class="global-emergency" id="globalEmergencyBar" role="alert" aria-live="assertive" hidden></div>
+  <div class="strip strip--red" id="alarm" role="alert" hidden></div>
+  <div class="radar-banner" id="radarBanner" role="region" aria-label="复诊提醒" hidden></div>
+
+  <main class="views">
+    <!-- Tab 1 今天：翡翠薄荷概览卡 + 焦点待办主卡 + 3 列粉彩常用工具 + 精简最近动态 -->
+    <section class="view" id="view-today" data-view="today" aria-labelledby="tab-today">
+      <section class="today-hero-sec" id="todayStatusHero" aria-label="今日状态概览"></section>
+      <section class="today-todo-sec" id="todayTodoSection" aria-label="今天待办" aria-live="polite"></section>
+      <section class="today-tools-sec" id="todayQuickTools" aria-label="常用工具"></section>
+      <section class="recent-sec" id="todayRecentSection" aria-label="最近动态"></section>
+    </section>
+
+    <!-- Tab 2 用药 -->
+    <section class="view" id="view-meds" data-view="meds" aria-labelledby="tab-meds" hidden>
+      <div id="medsRecognizeBox"></div>
+      <div id="medsHero"></div>
+      <section class="block" aria-labelledby="medListTitle">
+        <div class="block__head"><h2 id="medListTitle">药品余量与用药卡</h2><button class="link" type="button" id="medAdd">＋ 新增一种</button></div>
+        <div id="medListControls"></div>
+        <div class="med-list" id="medList"></div>
+      </section>
+    </section>
+
+    <!-- Tab 3 就诊 -->
+    <section class="view" id="view-visit" data-view="visit" aria-labelledby="tab-visit" hidden>
+      <section class="block" aria-labelledby="flowTitle">
+        <div class="block__head"><h2 id="flowTitle">下一次复诊安排</h2><button class="link" type="button" id="flowEdit">编辑</button></div>
+        <div id="flowCard"></div>
+        <div class="visit-booking-cta" id="visitBookingCta"></div>
+      </section>
+
+      <section class="block loc-route-wrap" id="visitLocationRouteBox" aria-label="位置与路线"></section>
+
+      <section class="block" id="examAnnotatedSection" aria-labelledby="examAnnotatedTitle">
+        <div class="block__head"><h2 id="examAnnotatedTitle">报告指标解读</h2><span class="block__hint">检查单偏高/偏低标注 · 请告知医生</span></div>
+        <div id="examAnnotatedBox"></div>
+        <div id="examUploadBox"></div>
+      </section>
+
+      <section class="block" aria-labelledby="visitCardTitle">
+        <div class="block__head"><h2 id="visitCardTitle">随身就诊卡</h2><span class="block__hint">就医信息随身带</span></div>
+        <div class="visit-card-entry">
+          <div class="visit-card-entry__copy">
+            <b>A4 随身就诊卡</b>
+            <span>汇总老人资料、当前用药、慢病过敏与复诊信息，一键预览或打印。</span>
+          </div>
+          <button class="btn btn--soft btn--wide a4" type="button" id="a4Btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/></svg>
+            <span>打开并打印 A4 随身卡</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="tlTitle">
+        <div class="block__head"><h2 id="tlTitle">就医时间线</h2><span class="block__hint">到院 · 检查 · 复诊</span></div>
+        <ol class="timeline" id="timeline"></ol>
+      </section>
+    </section>
+
+    <!-- Tab 4 我的 -->
+    <section class="view" id="view-me" data-view="me" aria-labelledby="tab-me" hidden>
+      <section class="block" id="onboardBlock" aria-labelledby="onboardTitle"></section>
+      <section class="block" aria-labelledby="elderTitle">
+        <div class="block__head"><h2 id="elderTitle">老人资料</h2><button class="link" type="button" id="profileEdit">修改</button></div>
+        <div class="panel" id="elderPanel"></div>
+      </section>
+      <section class="block" aria-labelledby="contactTitle">
+        <div class="block__head"><h2 id="contactTitle">紧急联系人</h2><button class="link" type="button" id="contactEdit">修改</button></div>
+        <div class="panel" id="contactPanel"></div>
+      </section>
+      <section class="block" aria-labelledby="memberTitle">
+        <div class="block__head"><h2 id="memberTitle">家庭成员</h2><span class="block__hint">只读</span></div>
+        <div class="panel" id="memberPanel"></div>
+        <div class="panel invite" id="invitePanel"></div>
+      </section>
+      <section class="block" id="meSyncLogSection" aria-labelledby="syncLogTitle">
+        <div class="block__head"><h2 id="syncLogTitle">同步日志</h2><span class="block__hint" id="meSyncLogCount">0 条记录</span></div>
+        <div class="panel sync-log-card" id="meSyncLogBox"></div>
+      </section>
+      <section class="block" aria-labelledby="msgSetTitle">
+        <div class="block__head"><h2 id="msgSetTitle">消息设置</h2></div>
+        <div class="panel settings" id="msgSettingsPanel">
+          <button class="set-row set-row--toggle" type="button" id="toggleVoiceReply" aria-pressed="true">
+            <span class="set-row__copy">
+              <b>助手语音回执播报</b>
+              <small>仅在打开助手台主动执行指令后朗读回执</small>
+            </span>
+            <span class="set-switch is-on" id="toggleVoiceSwitch" aria-hidden="true"><i></i></span>
+          </button>
+          <div class="set-row">
+            <span class="set-row__copy">
+              <b>实时同步通道</b>
+              <small id="msgSyncChannelInfo">应用内实时通道与状态回执</small>
+            </span>
+            <span class="chip chip--ok" id="msgSyncChannelBadge">正常</span>
+          </div>
+        </div>
+      </section>
+      <section class="block" aria-labelledby="privacyTitle">
+        <div class="block__head"><h2 id="privacyTitle">隐私授权</h2></div>
+        <div class="panel prose">
+          <p>这里只记录四类事实：她按了、家属填了、时间到了、算出来了。</p>
+          <p>系统不看病，不下医疗结论。药还够几天是按家属填写的清单推算，以药盒为准。拿不准的事请告知医生。</p>
+          <p>老人端不会收到余量倒计时，避免让她着急。位置只在她主动开启时共享，到时自动关闭。</p>
+          <p>本机只缓存最近一次首页数据，用于离线时查看，可随时清除。</p>
+        </div>
+      </section>
+      <section class="block" aria-labelledby="setTitle">
+        <div class="block__head"><h2 id="setTitle">更多设置</h2></div>
+        <div class="panel settings">
+          <div class="set-row"><span>演示身份</span><div id="roleSlot"></div></div>
+          <button class="set-row set-row--btn" type="button" id="clearCache"><span>清除本机缓存</span><small id="cacheInfo"></small></button>
+          <button class="set-row set-row--btn" type="button" id="demoReset"><span>恢复演示数据</span><small>清空本户记录，回到初始状态</small></button>
+        </div>
+      </section>
+      <p class="foot">挂对科 · 合成演示数据 · 不替代医生</p>
+    </section>
+  </main>
+
+  <nav class="tabs" role="tablist" aria-label="主导航">
+    <button class="tab" role="tab" id="tab-today" data-tab="today" aria-controls="view-today" aria-selected="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path class="ico-fill" d="M5 10.8L12 4.6l7 6.2V19a1.8 1.8 0 0 1-1.8 1.8h-3.4v-5.2a1.8 1.8 0 0 0-3.6 0v5.2H6.8A1.8 1.8 0 0 1 5 19v-8.2z"/>
+        <path d="M3.5 11.4L12 4l8.5 7.4M5.6 10.2V19a1.8 1.8 0 0 0 1.8 1.8h9.2a1.8 1.8 0 0 0 1.8-1.8v-8.8"/>
+        <path d="M9.8 20.8v-4.6a2.2 2.2 0 0 1 4.4 0v4.6"/>
+      </svg>
+      <span>今天</span>
+      <span class="tab__dot" id="tabTodayDot" hidden aria-label="有新的老人托付"></span>
+    </button>
+    <button class="tab" role="tab" id="tab-meds" data-tab="meds" aria-controls="view-meds" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path class="ico-fill" d="M7.2 18.8a4.2 4.2 0 0 1 0-6l2.4-2.4 5.9 5.9-2.4 2.5a4.2 4.2 0 0 1-5.9 0z"/>
+        <rect x="3.5" y="7.8" width="17" height="8.4" rx="4.2" transform="rotate(-45 12 12)"/>
+        <path d="M9 9l6 6"/>
+      </svg>
+      <span>用药</span>
+    </button>
+    <button class="tab" role="tab" id="tab-visit" data-tab="visit" aria-controls="view-visit" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path class="ico-fill" d="M4.5 9.8h15V18a2.5 2.5 0 0 1-2.5 2.5H7A2.5 2.5 0 0 1 4.5 18V9.8z"/>
+        <rect x="4" y="5" width="16" height="15.5" rx="3"/>
+        <path d="M8.2 3v3.8M15.8 3v3.8M4 9.8h16M12 13v4.2M9.9 15.1h4.2"/>
+      </svg>
+      <span>就诊</span>
+    </button>
+    <button class="tab" role="tab" id="tab-me" data-tab="me" aria-controls="view-me" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle class="ico-fill" cx="12" cy="8.4" r="3.9"/>
+        <path class="ico-fill" d="M5.2 20c1.1-3.4 3.5-5 6.8-5s5.7 1.6 6.8 5H5.2z"/>
+        <circle cx="12" cy="8.4" r="3.9"/>
+        <path d="M4.8 20.2c1.1-3.6 3.7-5.3 7.2-5.3s6.1 1.7 7.2 5.3"/>
+      </svg>
+      <span>我的</span>
+    </button>
+  </nav>
+</div>
+
+<!-- 底部弹层：六步录入 / 修改用量 / 编辑流程卡 / 编辑资料 / 拍照识药核对 / A4 随身卡 -->
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet__scrim" data-sheet-close></div>
+  <section class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <header class="sheet__head">
+      <button class="icon-btn" type="button" id="sheetBack" aria-label="上一步" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <h2 id="sheetTitle">标题</h2>
+      <button class="icon-btn" type="button" data-sheet-close aria-label="关闭">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <div class="sheet__body" id="sheetBody"></div>
+    <footer class="sheet__foot" id="sheetFoot"></footer>
+  </section>
+</div>
+
+<!-- 操作记录与同步日志双标签抽屉（由「我的 → 同步日志」及「最近动态 → 全部记录 >」打开） -->
+<div class="drawer" id="logDrawer" hidden>
+  <div class="drawer__scrim" data-drawer-close></div>
+  <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="logTitle">
+    <header class="drawer__head">
+      <div class="drawer__title-wrap">
+        <h2 id="logTitle">操作记录与同步日志</h2>
+        <p>记录家人的操作与设备同步事实，不下医疗结论</p>
+        <div class="engine-pill engine-pill--fallback" id="aiEngineBadge"></div>
+      </div>
+      <button class="icon-btn" type="button" data-drawer-close aria-label="关闭抽屉">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <div class="drawer-tabs" id="drawerTabs" role="tablist" aria-label="抽屉标签"></div>
+    <div class="drawer-pane" id="tracePanel">
+      <ol class="trace-list" id="traceList" aria-live="polite"></ol>
+    </div>
+    <div class="drawer-pane" id="logsPanel" hidden>
+      <div class="log-filter" id="logFilter" role="group" aria-label="按类型筛选"></div>
+      <ol class="log-list" id="logList" aria-live="polite"></ol>
+    </div>
+  </aside>
+</div>
+
+<section class="revoked" id="revoked" hidden>
+  <div class="panel">
+    <h2>这台手机的家人协作已失效</h2>
+    <p id="revokedText">该成员已退出家人协作，请联系管理员重新邀请。</p>
+    <div id="revokedRole"></div>
+  </div>
+</section>
+
+<section class="a4-print" id="a4Print" aria-hidden="true"></section>
+
+<div class="call-modal" id="callModal" role="dialog" aria-modal="true" aria-label="老人来电" hidden></div>
+
+<!-- 独立挂号弹层（与通话窗彻底解耦，挂断电话绝不关闭） -->
+<div class="sheet sheet--booking" id="bookingSheet" hidden>
+  <div class="sheet__scrim" data-booking-close></div>
+  <section class="sheet__panel sheet__panel--booking" role="dialog" aria-modal="true" aria-labelledby="bookingSheetTitle">
+    <header class="sheet__head">
+      <h2 id="bookingSheetTitle">独立挂号登记</h2>
+      <button class="icon-btn" type="button" data-booking-close aria-label="关闭挂号窗口">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <div class="sheet__body" id="bookingSheetBody"></div>
+    <footer class="sheet__foot" id="bookingSheetFoot"></footer>
+  </section>
+</div>
+
+<!-- 独立「核对复诊安排」二级页 -->
+<div class="review-page" id="reviewPage" hidden>
+  <div class="review-page__panel" role="dialog" aria-modal="true" aria-labelledby="reviewPageTitle">
+    <header class="review-page__head">
+      <button class="review-page__back" type="button" id="reviewBackBtn" aria-label="返回今天">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        <span>返回</span>
+      </button>
+      <h2 id="reviewPageTitle">核对复诊安排</h2>
+      <span class="review-page__spacer" aria-hidden="true"></span>
+    </header>
+    <div class="review-page__body" id="reviewPageBody"></div>
+    <footer class="review-page__foot" id="reviewPageFoot"></footer>
+  </div>
+</div>
+
+<!-- 右下角「挂对科·助手」悬浮圆形徽标 -->
+<div id="aiAssistantRoot"></div>
+
+<script src="/public/shared/api.js"></script>
+<script src="/public/shared/sse-client.js"></script>
+<script src="/public/shared/audio-player.js"></script>
+<script src="/public/shared/qr-svg.js"></script>
+<script src="/public/shared/image-compress.js"></script>
+<script src="/public/family/drug-list.js"></script>
+<script src="/public/family/drug-library.js"></script>
+<script src="/public/family/radar-panels.js"></script>
+<script src="/public/family/review-page.js"></script>
+<script src="/public/family/agent-drawer.js"></script>
+<script src="/public/family/ai-assistant.js"></script>
+<script src="/public/family/family.js"></script>
+</body>
+</html>

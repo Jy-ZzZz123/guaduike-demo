@@ -1,0 +1,1511 @@
+:root {
+  --bg: #ffffff;
+  --ink: #111827;
+  --muted: #374151;
+  --listen: #2563EB;
+  --lost: #CA8A04;
+  --call: #DC2626;
+  --nurse: #0F766E;
+  --nurse-dark: #115E59;
+  --anban-amber: #F59E0B;
+  --anban-gold: #FCD34D;
+  --anban-cream: #FFFBEB;
+  --ar-yellow: #FACC15;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, "Microsoft YaHei", sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a {
+  font: inherit;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 4px solid #111827;
+  outline-offset: 2px;
+}
+
+.app {
+  height: 100dvh;
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+  padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.topbar {
+  flex: 0 0 auto;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 8px;
+  background: #F3F4F6;
+  border-radius: 10px;
+}
+
+.topbar__text {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.grid {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tile {
+  position: relative;
+  border: 0;
+  border-radius: 16px;
+  padding: 12px 18px;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px;
+  text-align: left;
+  min-height: 0;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.tile--listen {
+  flex: 31 1 0;
+  background: var(--listen);
+}
+
+.tile--lost {
+  flex: 31 1 0;
+  background: var(--lost);
+}
+
+.tile--call {
+  flex: 24 1 0;
+  background: var(--call);
+}
+
+.tile__ico {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+}
+
+.tile__ico svg {
+  width: 52px;
+  height: 52px;
+  display: block;
+}
+
+.tile__body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  line-height: 1.15;
+}
+
+.tile__main {
+  font-size: 40px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+
+.tile__sub {
+  font-size: 24px;
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+.tile--call .tile__main {
+  font-size: clamp(24px, 7.2vw, 38px);
+  white-space: nowrap;
+}
+
+.tile--call .tile__sub {
+  font-size: clamp(16px, 4.6vw, 22px);
+  white-space: nowrap;
+}
+
+.tile__progress {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0%;
+  background: #991B1B;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* 独立于 3 大主色块之外的底部专属「说一句」大号圆角胶囊条，保证 0 重叠 */
+.anban-fab {
+  flex: 0 0 auto;
+  width: 100%;
+  min-height: 68px;
+  border: 2.5px solid var(--anban-amber);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #0F766E 0%, #115E59 100%);
+  color: #FFFFFF;
+  padding: 8px 18px 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  text-align: left;
+  box-shadow: 0 5px 14px rgba(15, 118, 110, 0.24);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.anban-fab:active {
+  transform: scale(0.985);
+}
+
+.anban-fab__circle {
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  border: 2px solid var(--anban-gold);
+  background: rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.anban-badge-svg {
+  display: block;
+}
+
+.anban-fab__copy {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.anban-fab__label {
+  flex: 0 0 auto;
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  color: #FFFFFF;
+  white-space: nowrap;
+}
+
+.anban-fab__sub {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #FEF3C7;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.anban-fab__arrow {
+  flex: 0 0 auto;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1;
+  color: #FDE68A;
+}
+
+.receipt {
+  flex: 0 0 auto;
+  min-height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 8px;
+  background: rgba(250, 247, 242, 0.85);
+  border-radius: 8px;
+}
+
+.receipt__text {
+  font-size: 14px;
+  font-weight: 600;
+  color: #6B7280;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-height: 640px), (max-width: 360px) {
+  .app {
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    gap: 6px;
+  }
+  .topbar {
+    min-height: 30px;
+    padding: 3px 8px;
+  }
+  .topbar__text {
+    font-size: 17px;
+  }
+  .grid {
+    gap: 6px;
+  }
+  .tile {
+    padding: 8px 14px;
+    gap: 12px;
+    border-radius: 14px;
+  }
+  .tile__ico {
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+  }
+  .tile__ico svg {
+    width: 40px;
+    height: 40px;
+  }
+  .tile__main {
+    font-size: 30px;
+  }
+  .tile__sub {
+    font-size: 18px;
+    margin-top: 3px;
+  }
+  .tile--call .tile__main {
+    font-size: 24px;
+  }
+  .tile--call .tile__sub {
+    font-size: 15px;
+  }
+  .anban-fab {
+    min-height: 54px;
+    padding: 6px 14px 6px 10px;
+    gap: 10px;
+  }
+  .anban-fab__circle {
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+  }
+  .anban-fab__circle svg {
+    width: 32px;
+    height: 32px;
+  }
+  .anban-fab__label {
+    font-size: 20px;
+  }
+  .anban-fab__sub {
+    font-size: 13.5px;
+  }
+  .receipt {
+    min-height: 20px;
+    padding: 1px 6px;
+  }
+  .receipt__text {
+    font-size: 12.5px;
+  }
+}
+
+/* 全屏覆盖层层级 */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: #ffffff;
+  color: #000000;
+  padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.overlay--lost {
+  z-index: 200;
+}
+
+.overlay--anban {
+  z-index: 230;
+  padding: 0;
+  overflow: hidden;
+  background: #F0FDFA;
+}
+
+.overlay--ar {
+  z-index: 245;
+  padding: 0;
+  overflow: hidden;
+  background: #0F172A;
+  color: #ffffff;
+}
+
+.overlay--approved {
+  z-index: 255;
+  background: #FFFBEB;
+}
+
+.overlay--med {
+  z-index: 260;
+  background: #EFF6FF;
+}
+
+.overlay--call {
+  z-index: 270;
+  background: #ffffff;
+}
+
+.overlay--call.is-ringing {
+  background: #111827;
+  color: #ffffff;
+}
+
+.overlay--call.is-answered {
+  background: #F0FDF4;
+}
+
+.overlay--call.is-missed {
+  background: #FEF2F2;
+}
+
+.overlay--revoked {
+  z-index: 300;
+}
+
+.lostcard,
+.medcard,
+.callcard {
+  width: 100%;
+  max-width: 520px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.lostcard__h1 {
+  margin: 0;
+  font-size: clamp(42px, 11vw, 56px);
+  line-height: 1.08;
+  font-weight: 900;
+  color: #000000;
+}
+
+.lostcard__h2 {
+  margin: 0;
+  font-size: clamp(26px, 7vw, 36px);
+  line-height: 1.15;
+  font-weight: 800;
+  color: #000000;
+}
+
+.lostcard__box,
+.soscard__box {
+  border: 4px solid #000000;
+  border-radius: 16px;
+  padding: 14px 16px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lostcard__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lostcard__hospital {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  color: #1E40AF;
+  line-height: 1.3;
+}
+
+.lostcard__dept {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 900;
+  color: #000000;
+  line-height: 1.2;
+}
+
+.lostcard__floor,
+.lostcard__time {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  color: #111827;
+  line-height: 1.3;
+}
+
+.lostcard__routebox {
+  border-top: 3px dashed #374151;
+  padding-top: 10px;
+}
+
+.lostcard__route {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.5;
+  font-weight: 800;
+  color: #000000;
+}
+
+.lostcard__note {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.35;
+}
+
+.lostcard__actions,
+.medcard__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ovbtn {
+  border: 0;
+  border-radius: 16px;
+  min-height: 74px;
+  padding: 12px 18px;
+  font-size: 28px;
+  font-weight: 900;
+  text-align: center;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ovbtn--ar {
+  background: var(--nurse);
+  color: #ffffff;
+}
+
+.ovbtn--speak {
+  background: #2563EB;
+  color: #ffffff;
+}
+
+.ovbtn--confirm {
+  background: #16A34A;
+  color: #ffffff;
+}
+
+.ovbtn--replay {
+  background: #2563EB;
+  color: #ffffff;
+}
+
+.ovbtn--seen {
+  min-height: 60px;
+  font-size: 24px;
+  background: #F0FDFA;
+  color: #134E4A;
+  border: 3px solid #0F766E;
+}
+
+.ovbtn--call120 {
+  background: #DC2626;
+  color: #ffffff;
+}
+
+.ovbtn--giant {
+  min-height: 112px;
+  font-size: 42px;
+}
+
+.ovbtn--second {
+  background: #1D4ED8;
+  color: #ffffff;
+  font-size: 24px;
+}
+
+.ovbtn--close {
+  background: #E5E7EB;
+  color: #000000;
+  border: 3px solid #000000;
+}
+
+/* 全屏模拟 AR 实景导航层 */
+.ar-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: #0F172A;
+}
+
+.ar-stage__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ar-stage__scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ar-scene-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ar-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.34);
+  pointer-events: none;
+}
+
+.ar-top {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+  padding: calc(12px + env(safe-area-inset-top)) 12px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ar-top__info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: rgba(15, 23, 42, 0.84);
+  border: 2px solid #FACC15;
+  border-radius: 14px;
+  padding: 8px 12px;
+}
+
+.ar-badge {
+  font-size: 14px;
+  font-weight: 800;
+  color: #FDE047;
+  line-height: 1.2;
+}
+
+.ar-dest {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ar-close-btn {
+  flex: 0 0 auto;
+  border: 3px solid #ffffff;
+  border-radius: 14px;
+  background: #111827;
+  color: #ffffff;
+  min-height: 54px;
+  padding: 0 16px;
+  font-size: 20px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.ar-hud {
+  position: relative;
+  z-index: 2;
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+  padding: 8px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.ar-step-pill {
+  background: rgba(15, 23, 42, 0.88);
+  border: 2px solid #FFFFFF;
+  color: #FFFFFF;
+  border-radius: 999px;
+  padding: 6px 18px;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.ar-arrow-box {
+  width: 142px;
+  height: 142px;
+  border-radius: 28px;
+  background: rgba(15, 23, 42, 0.82);
+  border: 4px solid var(--ar-yellow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ar-arrow-box svg {
+  width: 112px;
+  height: 112px;
+  display: block;
+}
+
+.ar-distance {
+  margin: 0;
+  background: var(--ar-yellow);
+  color: #111827;
+  border: 4px solid #111827;
+  border-radius: 16px;
+  padding: 8px 22px;
+  font-size: clamp(28px, 8vw, 40px);
+  font-weight: 900;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.ar-instruction {
+  margin: 0;
+  width: 100%;
+  background: rgba(15, 23, 42, 0.9);
+  color: #ffffff;
+  border: 3px solid #ffffff;
+  border-radius: 16px;
+  padding: 12px 16px;
+  font-size: clamp(20px, 5.4vw, 26px);
+  font-weight: 800;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.ar-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.ar-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.42);
+  border: 2px solid #ffffff;
+}
+
+.ar-dot.is-active {
+  width: 32px;
+  background: var(--ar-yellow);
+  border-color: #111827;
+}
+
+.ar-dock {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+  padding: 10px 12px calc(12px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: rgba(15, 23, 42, 0.9);
+  border-top: 3px solid var(--ar-yellow);
+}
+
+.ar-nav-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.ar-btn {
+  border: 0;
+  border-radius: 14px;
+  min-height: 58px;
+  padding: 8px 14px;
+  font-size: 24px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ar-btn--step {
+  background: #E2E8F0;
+  color: #111827;
+}
+
+.ar-btn--next {
+  background: var(--ar-yellow);
+  color: #111827;
+}
+
+.ar-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ar-route-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  color: #111827;
+  border-radius: 14px;
+  padding: 8px 10px;
+}
+
+.ar-route-bar__text {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: #111827;
+  max-height: 68px;
+  overflow-y: auto;
+}
+
+.ar-btn--speak {
+  flex: 0 0 auto;
+  background: #2563EB;
+  color: #ffffff;
+  min-height: 54px;
+  padding: 0 16px;
+  font-size: 20px;
+  white-space: nowrap;
+}
+
+/* 全屏挂对科暖心管家：一句话托付 + 暖心单卡回执 */
+.anban-head {
+  flex: 0 0 auto;
+  width: 100%;
+  background: var(--nurse);
+  color: #ffffff;
+  padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 3px solid var(--anban-amber);
+}
+
+.anban-head__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.anban-head__badge {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  background: var(--nurse-dark);
+  border: 2px solid var(--anban-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.anban-head__meta {
+  min-width: 0;
+}
+
+.anban-head__title {
+  margin: 0;
+  font-size: clamp(20px, 5.4vw, 26px);
+  font-weight: 900;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.anban-head__sub {
+  margin: 2px 0 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #FEF3C7;
+  line-height: 1.2;
+}
+
+.anban-close-btn {
+  flex: 0 0 auto;
+  border: 3px solid #ffffff;
+  border-radius: 14px;
+  background: var(--nurse-dark);
+  color: #ffffff;
+  min-height: 54px;
+  padding: 0 20px;
+  font-size: 22px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.anban-bar {
+  flex: 0 0 auto;
+  width: 100%;
+  background: #FEF3C7;
+  border-bottom: 2px solid #FCD34D;
+  padding: 7px 14px;
+}
+
+.anban-bar__note {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: #78350F;
+  text-align: center;
+}
+
+.anban-stage {
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+  overflow-y: auto;
+  padding: 12px 14px calc(14px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+}
+
+.anban-composer {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: auto 0;
+}
+
+.anban-intro {
+  text-align: center;
+  padding: 2px 4px;
+}
+
+.anban-intro__title {
+  margin: 0;
+  font-size: clamp(26px, 7vw, 32px);
+  font-weight: 900;
+  color: #134E4A;
+  line-height: 1.2;
+}
+
+.anban-intro__sub {
+  margin: 6px 0 0;
+  font-size: 19px;
+  font-weight: 700;
+  color: #374151;
+  line-height: 1.3;
+}
+
+.anban-voice-hint {
+  margin: 0;
+  background: #FEF3C7;
+  color: #78350F;
+  border: 3px solid var(--anban-amber);
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.anban-voice-btn {
+  width: 100%;
+  min-height: 82px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--nurse);
+  color: #ffffff;
+  box-shadow: 0 5px 0 var(--nurse-dark);
+  padding: 12px 18px;
+  font-size: clamp(22px, 5.8vw, 26px);
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.anban-voice-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 3px 0 var(--nurse-dark);
+}
+
+.anban-voice-btn.is-listening {
+  background: #DC2626;
+  box-shadow: 0 5px 0 #991B1B;
+}
+
+.anban-voice-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.anban-voice-btn__ico {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.anban-quick-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.anban-quick-btn {
+  width: 100%;
+  min-height: 74px;
+  border: 3px solid var(--nurse);
+  border-radius: 16px;
+  background: #FFFFFF;
+  color: #111827;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  box-shadow: 0 3px 0 rgba(15, 118, 110, 0.2);
+}
+
+.anban-quick-btn:active {
+  background: #CCFBF1;
+  transform: translateY(1px);
+}
+
+.anban-quick-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.anban-quick-btn__ico {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #F0FDFA;
+  border: 2px solid #99F6E4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.anban-quick-btn__text {
+  font-size: clamp(22px, 5.6vw, 26px);
+  font-weight: 900;
+  line-height: 1.25;
+  color: #111827;
+}
+
+/* 暖心单卡回执视图 */
+.anban-receipt-view {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: auto 0;
+}
+
+.anban-card {
+  width: 100%;
+  background: #FFFFFF;
+  border: 4px solid var(--nurse);
+  border-radius: 20px;
+  padding: 15px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  box-shadow: 0 8px 20px rgba(15, 118, 110, 0.14);
+}
+
+.anban-card.is-loading {
+  border-color: var(--anban-amber);
+}
+
+.anban-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.anban-card__badge {
+  display: inline-flex;
+  align-items: center;
+  background: var(--nurse);
+  color: #FFFFFF;
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.anban-card.is-loading .anban-card__badge {
+  background: var(--anban-amber);
+  color: #111827;
+}
+
+.anban-card__query {
+  font-size: 17px;
+  font-weight: 700;
+  color: #4B5563;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.anban-card__text {
+  margin: 0;
+  font-size: clamp(22px, 5.8vw, 27px);
+  font-weight: 800;
+  line-height: 1.42;
+  color: #111827;
+  word-break: break-word;
+}
+
+.anban-hosp-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 2px dashed #CBD5E1;
+  padding-top: 10px;
+}
+
+.anban-hosp-card {
+  width: 100%;
+  background: #F0FDFA;
+  border: 3px solid var(--nurse);
+  border-radius: 14px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.anban-hosp-card__top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.anban-hosp-card__name {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 900;
+  color: #111827;
+  line-height: 1.3;
+}
+
+.anban-hosp-card__dist {
+  flex: 0 0 auto;
+  background: #FEF3C7;
+  color: #78350F;
+  border: 2px solid var(--anban-amber);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 16px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.anban-hosp-card__meta {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #374151;
+  line-height: 1.35;
+}
+
+.anban-direct-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.anban-status-strip {
+  background: #FFFBEB;
+  border: 3px solid var(--anban-amber);
+  border-radius: 14px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.anban-status-strip__ico {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.anban-status-strip__text {
+  font-size: 18.5px;
+  font-weight: 900;
+  line-height: 1.32;
+  color: #134E4A;
+}
+
+.anban-card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.anban-audio-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.anban-action-btn {
+  min-height: 58px;
+  border-radius: 16px;
+  padding: 8px 14px;
+  font-size: 22px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.anban-action-btn--speak {
+  border: 0;
+  background: #2563EB;
+  color: #FFFFFF;
+}
+
+.anban-action-btn--stop {
+  border: 3px solid #DC2626;
+  background: #FFFFFF;
+  color: #991B1B;
+}
+
+.anban-action-btn--again {
+  border: 3px solid var(--nurse);
+  background: #CCFBF1;
+  color: #134E4A;
+}
+
+.anban-action-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* 家属批复确认回执卡 */
+.approved-card {
+  width: 100%;
+  max-width: 520px;
+  margin: auto;
+  background: #FFFFFF;
+  border: 5px solid var(--nurse);
+  border-radius: 22px;
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 12px 28px rgba(15, 118, 110, 0.22);
+}
+
+.approved-card__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.approved-card__badge {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.approved-card__tag {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 900;
+  color: #B45309;
+}
+
+.approved-card__title {
+  margin: 2px 0 0;
+  font-size: clamp(28px, 7.2vw, 36px);
+  font-weight: 900;
+  color: #134E4A;
+  line-height: 1.15;
+}
+
+.approved-card__text {
+  margin: 0;
+  background: #F0FDFA;
+  border: 3px solid #99F6E4;
+  border-radius: 16px;
+  padding: 14px 14px;
+  font-size: clamp(20px, 5.3vw, 25px);
+  font-weight: 800;
+  line-height: 1.48;
+  color: #111827;
+  white-space: pre-line;
+}
+
+.approved-card__meta {
+  margin: 0;
+  background: #FFFBEB;
+  border: 2px solid var(--anban-amber);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.38;
+  color: #78350F;
+}
+
+.approved-card__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@media (max-width: 360px) {
+  .overlay--approved {
+    padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+  }
+  .approved-card {
+    padding: 13px 10px;
+    gap: 10px;
+    border-width: 3px;
+    border-radius: 18px;
+  }
+  .approved-card__head {
+    gap: 8px;
+  }
+  .approved-card__badge {
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+  }
+  .approved-card__badge svg {
+    width: 36px;
+    height: 36px;
+  }
+  .approved-card__tag {
+    font-size: 14.5px;
+  }
+  .approved-card__title {
+    font-size: 22px;
+  }
+  .approved-card__text {
+    padding: 11px 9px;
+    font-size: 19px;
+    line-height: 1.46;
+    border-width: 2px;
+    border-radius: 14px;
+  }
+  .approved-card__meta {
+    padding: 8px 10px;
+    font-size: 16px;
+  }
+  .approved-card__actions {
+    gap: 8px;
+  }
+  .approved-card__actions .ovbtn {
+    min-height: 56px;
+    padding: 10px 10px;
+    font-size: 22px;
+    white-space: nowrap;
+  }
+  .approved-card__actions .ovbtn--seen {
+    min-height: 48px;
+    font-size: 20px;
+  }
+}
+
+/* 用药播报确认卡与通话遮罩层 */
+.medcard__tag {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  color: #1E40AF;
+}
+
+.medcard__title {
+  margin: 0;
+  font-size: 44px;
+  font-weight: 900;
+  color: #000000;
+}
+
+.medcard__text {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #000000;
+  background: #ffffff;
+  border: 3px solid #2563EB;
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.callcard__tag {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  color: #FCD34D;
+  text-align: center;
+}
+
+.callcard__tag--ok {
+  color: #166534;
+}
+
+.callcard__title {
+  margin: 0;
+  font-size: 42px;
+  line-height: 1.2;
+  font-weight: 900;
+  text-align: center;
+}
+
+.callcard--answered .callcard__title {
+  color: #111827;
+}
+
+.callcard__countdown {
+  margin: 4px 0;
+  font-size: 96px;
+  line-height: 1;
+  font-weight: 900;
+  text-align: center;
+  color: #FCD34D;
+  font-variant-numeric: tabular-nums;
+}
+
+.callcard__hint {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.callcard--missed .callcard__hint {
+  color: #111827;
+}
+
+.callcard__booking {
+  background: #ffffff;
+  border: 4px solid #16A34A;
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.callcard__booking-main {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1.35;
+  color: #111827;
+}
+
+.callcard__booking-sub {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #1F2937;
+}
+
+.callcard__missed-title {
+  margin: 0;
+  font-size: 48px;
+  line-height: 1.15;
+  font-weight: 900;
+  color: #991B1B;
+  text-align: center;
+}
+
+.soscard__row {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  color: #000000;
+  line-height: 1.4;
+}

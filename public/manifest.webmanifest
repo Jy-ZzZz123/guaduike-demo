@@ -1,0 +1,19 @@
+{
+  "name": "挂对科 · 家庭照护",
+  "short_name": "挂对科",
+  "description": "挂对科 · 适老就医双端协同中枢",
+  "lang": "zh-CN",
+  "start_url": "/family",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F2F5F3",
+  "theme_color": "#125C50",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23125C50'/%3E%3Cpath d='M52 30h24v22h22v24H76v22H52V76H30V52h22z' fill='%23FFFFFF'/%3E%3C/svg%3E",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

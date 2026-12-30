@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 286" role="img" aria-labelledby="hm-title hm-desc" id="hm-root" class="hm-root">
+  <title id="hm-title">门诊楼多层平面示意图（演示）</title>
+  <desc id="hm-desc">三层门诊楼：1 楼挂号大厅与药房，2 楼检验科，3 楼心内科，右侧为贯通各层的电梯。</desc>
+  <style>
+    #hm-root{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}
+    #hm-root .hm-plate{fill:#FFFFFF;stroke:#C9DDD4;stroke-width:1.2}
+    #hm-root .hm-front{fill:#DCEBE4}
+    #hm-root .hm-side{fill:#C4D9CF}
+    #hm-root .hm-zone{fill:#EEF6F2;stroke:#B7D0C4;stroke-width:1;transition:fill .45s ease,stroke .45s ease}
+    #hm-root .hm-zone.is-active{fill:#FCE6DC;stroke:#E4572E;stroke-width:1.6}
+    #hm-root .hm-zone.is-route{fill:#FFF4D6;stroke:#D99A00;stroke-width:1.4}
+    #hm-root .hm-lift{fill:#E3ECF7;stroke:#8FA9C9;stroke-width:1}
+    #hm-root .hm-lift.is-route{fill:#FFF1C9;stroke:#D99A00;stroke-width:1.6}
+    #hm-root .hm-shaft{stroke:#8FA9C9;stroke-width:1.6;stroke-dasharray:3 4;fill:none}
+    #hm-root .hm-shaft.is-route{stroke:#D99A00;stroke-width:2.2;stroke-dasharray:5 4;animation:hm-dash 1.2s linear infinite}
+    #hm-root .hm-label{font-size:10.5px;font-weight:600;fill:#2D4A41;text-anchor:middle;letter-spacing:.5px}
+    #hm-root .hm-sub{font-size:8px;fill:#6B857B;text-anchor:middle}
+    #hm-root .hm-floor{fill:#125C50}
+    #hm-root .hm-floor-t{font-size:10px;font-weight:700;fill:#FFFFFF;text-anchor:middle}
+    #hm-root .hm-deco{fill:#D7E7DF}
+    #hm-root .hm-pin{opacity:0;transition:opacity .4s ease}
+    #hm-root .hm-pin.is-active{opacity:1}
+    #hm-root .hm-pin.is-secondary{opacity:.55}
+    #hm-root .hm-pin.is-secondary .hm-pulse{display:none}
+    #hm-root .hm-marker{fill:#E4572E;stroke:#FFFFFF;stroke-width:1.6}
+    #hm-root .hm-pulse{fill:#E4572E;opacity:0;transform-box:fill-box;transform-origin:center;animation:hm-pulse 2s ease-out infinite}
+    #hm-root .hm-pulse.d2{animation-delay:1s}
+    #hm-root .hm-dot{fill:#E4572E;opacity:.35}
+    @keyframes hm-pulse{0%{transform:scale(.35);opacity:.65}100%{transform:scale(1.9);opacity:0}}
+    @keyframes hm-dash{to{stroke-dashoffset:-18}}
+    @media (prefers-reduced-motion:reduce){#hm-root .hm-pulse,#hm-root .hm-shaft.is-route{animation:none}#hm-root .hm-pulse{opacity:.25;transform:scale(1.2)}}
+  </style>
+
+  <!-- 电梯竖井（贯通各层） -->
+  <path class="hm-shaft" id="hm-shaft" d="M285 62V122M285 148V208"/>
+
+  <!-- 3F 心内科 -->
+  <g id="hm-floor-3">
+    <polygon class="hm-side" points="346,24 274,74.4 274,82 346,31.6"/>
+    <polygon class="hm-front" points="14,74.4 274,74.4 274,82 14,82"/>
+    <polygon class="hm-plate" points="86,24 346,24 274,74.4 14,74.4"/>
+    <polygon class="hm-zone" id="hm-zone-cardio" data-zone="cardio" points="87.2,27.36 291.2,27.36 228.8,71.04 24.8,71.04"/>
+    <g class="hm-deco" opacity=".9">
+      <polygon points="104,31 132,31 128,34 100,34"/><polygon points="140,31 168,31 164,34 136,34"/><polygon points="176,31 204,31 200,34 172,34"/>
+      <polygon points="60,62 88,62 84,65 56,65"/><polygon points="96,62 124,62 120,65 92,65"/>
+    </g>
+    <polygon class="hm-lift" id="hm-lift-3" points="284,36.6 322,36.6 286,61.8 248,61.8"/>
+    <text class="hm-label" x="158" y="55">心内科 · 诊区</text>
+    <text class="hm-sub" x="158" y="65">复诊 · 候诊</text>
+    <circle class="hm-floor" cx="28" cy="38" r="10"/><text class="hm-floor-t" x="28" y="41.5">3F</text>
+  </g>
+
+  <!-- 2F 检验科 -->
+  <g id="hm-floor-2">
+    <polygon class="hm-side" points="346,110 274,160.4 274,168 346,117.6"/>
+    <polygon class="hm-front" points="14,160.4 274,160.4 274,168 14,168"/>
+    <polygon class="hm-plate" points="86,110 346,110 274,160.4 14,160.4"/>
+    <polygon class="hm-zone" id="hm-zone-lab" data-zone="lab" points="87.2,113.36 291.2,113.36 228.8,157.04 24.8,157.04"/>
+    <g class="hm-deco" opacity=".9">
+      <polygon points="100,117 124,117 121,119.5 97,119.5"/><polygon points="130,117 154,117 151,119.5 127,119.5"/><polygon points="160,117 184,117 181,119.5 157,119.5"/><polygon points="190,117 214,117 211,119.5 187,119.5"/>
+    </g>
+    <polygon class="hm-lift" id="hm-lift-2" points="284,122.6 322,122.6 286,147.8 248,147.8"/>
+    <text class="hm-label" x="158" y="141">检验科</text>
+    <text class="hm-sub" x="158" y="151">抽血 · 候检</text>
+    <circle class="hm-floor" cx="28" cy="124" r="10"/><text class="hm-floor-t" x="28" y="127.5">2F</text>
+  </g>
+
+  <!-- 1F 挂号大厅 + 药房 -->
+  <g id="hm-floor-1">
+    <polygon class="hm-side" points="346,196 274,246.4 274,254 346,203.6"/>
+    <polygon class="hm-front" points="14,246.4 274,246.4 274,254 14,254"/>
+    <polygon class="hm-plate" points="86,196 346,196 274,246.4 14,246.4"/>
+    <polygon class="hm-zone" id="hm-zone-lobby" data-zone="lobby" points="87.2,199.36 229.2,199.36 166.8,243.04 24.8,243.04"/>
+    <polygon class="hm-zone" id="hm-zone-pharmacy" data-zone="pharmacy" points="235.2,199.36 291.2,199.36 228.8,243.04 172.8,243.04"/>
+    <g class="hm-deco" opacity=".9">
+      <polygon points="98,203 150,203 146,206 94,206"/>
+      <polygon points="240,203 280,203 277,205.5 237,205.5"/>
+    </g>
+    <polygon class="hm-lift" id="hm-lift-1" points="284,208.6 322,208.6 286,233.8 248,233.8"/>
+    <text class="hm-label" x="112" y="228">挂号大厅</text>
+    <text class="hm-sub" x="112" y="238">导医台 · 自助机</text>
+    <text class="hm-label" x="222" y="228">药房</text>
+    <text class="hm-sub" x="222" y="238">取药</text>
+    <circle class="hm-floor" cx="28" cy="210" r="10"/><text class="hm-floor-t" x="28" y="213.5">1F</text>
+    <text class="hm-sub" x="56" y="268" text-anchor="start">↑ 门诊楼正门</text>
+  </g>
+
+  <text class="hm-label" x="303" y="23">电梯</text>
+
+  <!-- 定位点（呼吸灯脉冲） -->
+  <g class="hm-pin" id="hm-pin-cardio" data-zone="cardio" transform="translate(158 46)">
+    <ellipse class="hm-dot" rx="7" ry="3"/>
+    <ellipse class="hm-pulse" rx="16" ry="7"/><ellipse class="hm-pulse d2" rx="16" ry="7"/>
+    <path class="hm-marker" d="M0,0C-3,-6 -10,-11 -10,-19A10,10 0 1 1 10,-19C10,-11 3,-6 0,0Z"/>
+    <circle cx="0" cy="-19" r="4" fill="#FFFFFF"/>
+  </g>
+  <g class="hm-pin" id="hm-pin-lab" data-zone="lab" transform="translate(158 132)">
+    <ellipse class="hm-dot" rx="7" ry="3"/>
+    <ellipse class="hm-pulse" rx="16" ry="7"/><ellipse class="hm-pulse d2" rx="16" ry="7"/>
+    <path class="hm-marker" d="M0,0C-3,-6 -10,-11 -10,-19A10,10 0 1 1 10,-19C10,-11 3,-6 0,0Z"/>
+    <circle cx="0" cy="-19" r="4" fill="#FFFFFF"/>
+  </g>
+  <g class="hm-pin" id="hm-pin-lobby" data-zone="lobby" transform="translate(112 218)">
+    <ellipse class="hm-dot" rx="7" ry="3"/>
+    <ellipse class="hm-pulse" rx="16" ry="7"/><ellipse class="hm-pulse d2" rx="16" ry="7"/>
+    <path class="hm-marker" d="M0,0C-3,-6 -10,-11 -10,-19A10,10 0 1 1 10,-19C10,-11 3,-6 0,0Z"/>
+    <circle cx="0" cy="-19" r="4" fill="#FFFFFF"/>
+  </g>
+  <g class="hm-pin" id="hm-pin-pharmacy" data-zone="pharmacy" transform="translate(222 218)">
+    <ellipse class="hm-dot" rx="7" ry="3"/>
+    <ellipse class="hm-pulse" rx="16" ry="7"/><ellipse class="hm-pulse d2" rx="16" ry="7"/>
+    <path class="hm-marker" d="M0,0C-3,-6 -10,-11 -10,-19A10,10 0 1 1 10,-19C10,-11 3,-6 0,0Z"/>
+    <circle cx="0" cy="-19" r="4" fill="#FFFFFF"/>
+  </g>
+</svg>

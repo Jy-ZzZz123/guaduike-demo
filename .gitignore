@@ -1,0 +1,20 @@
+# 本地环境变量与密钥（永不入库，仅放行模板）
+.env
+.env.*
+!.env.example
+
+# 运行时数据（永不入库）
+data/
+certs/
+uploads/
+outbox/
+
+# 日志
+*.log
+
+# 依赖（本项目零依赖，此条目仅为未来留位）
+node_modules/
+
+# 系统杂物
+.DS_Store
+Thumbs.db

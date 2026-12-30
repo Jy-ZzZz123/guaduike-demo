@@ -1,0 +1,144 @@
+{
+  "generatedAt": "2026-12-09T13:39:55.979Z",
+  "generator": "elder-link/scripts/generate_audio.mjs",
+  "platform": "win32-x64",
+  "node": "v26.14.0",
+  "minBytes": 10240,
+  "voicePlan": {
+    "preferred": {
+      "engine": "edge-tts",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "--rate=-15%"
+    },
+    "fallback": {
+      "engine": "windows-system-speech",
+      "rate": -2,
+      "sampleRate": 22050,
+      "channels": 1,
+      "bitsPerSample": 16
+    }
+  },
+  "engineUsed": [
+    "windows-system-speech (powershell.exe)",
+    "node-pcm-synth"
+  ],
+  "fallbackUsed": true,
+  "edgeProbe": [
+    {
+      "cmd": "edge-tts",
+      "status": null,
+      "error": "ENOENT"
+    },
+    {
+      "cmd": "python -m edge_tts",
+      "status": 9009,
+      "error": null
+    },
+    {
+      "cmd": "py -m edge_tts",
+      "status": null,
+      "error": "ENOENT"
+    },
+    {
+      "cmd": "python3 -m edge_tts",
+      "status": 9009,
+      "error": null
+    }
+  ],
+  "notes": [
+    "edge-tts 不可用（无 Python / 未安装 edge-tts / 网络不可达），人声全部走 Windows System.Speech 降级"
+  ],
+  "checks": {
+    "count": 4,
+    "allOver10KB": true,
+    "allNonSilent": true,
+    "failures": [],
+    "passed": true
+  },
+  "files": [
+    {
+      "id": "followup_remind",
+      "label": "复诊提醒",
+      "file": "followup_remind.wav",
+      "format": "wav",
+      "mime": "audio/wav",
+      "bytes": 822466,
+      "over10KB": true,
+      "engine": "windows-system-speech (powershell.exe)",
+      "text": "张阿姨您好，我是您的健康小助手。提醒您明天上午九点到门诊三楼心内科复诊，出门记得带好医保卡，不需要自己去打印复诊单。",
+      "voice": "Microsoft Huihui Desktop",
+      "voiceRate": -2,
+      "durationSec": 18.65,
+      "sampleRate": 22050,
+      "channels": 1,
+      "bitsPerSample": 16,
+      "peak": 0.8998,
+      "rms": 0.06937,
+      "silentCheck": "pass",
+      "sha256": "2c4ebbbcf449fdd8dd8ab525b7175d09c110708153d84deeb3bf99192ac85c12"
+    },
+    {
+      "id": "med_remind",
+      "label": "吃药提醒",
+      "file": "med_remind.wav",
+      "format": "wav",
+      "mime": "audio/wav",
+      "bytes": 650872,
+      "over10KB": true,
+      "engine": "windows-system-speech (powershell.exe)",
+      "text": "张阿姨您好，提醒您今天晚饭后别忘了按时吃降压药，吃完可以在手机上点一下我知道了，让家里人放心。",
+      "voice": "Microsoft Huihui Desktop",
+      "voiceRate": -2,
+      "durationSec": 14.76,
+      "sampleRate": 22050,
+      "channels": 1,
+      "bitsPerSample": 16,
+      "peak": 0.8777,
+      "rms": 0.08069,
+      "silentCheck": "pass",
+      "sha256": "54e50d85b1220c2ac1aa4fec9fc19d3bf21c425eb8c5b0cc14e57ad261fece58"
+    },
+    {
+      "id": "exam_report",
+      "label": "报告解读",
+      "file": "exam_report.wav",
+      "format": "wav",
+      "mime": "audio/wav",
+      "bytes": 855042,
+      "over10KB": true,
+      "engine": "windows-system-speech (powershell.exe)",
+      "text": "张阿姨您好，您刚才做的检查报告已经自动发给孩子看了，整体情况稳定，有两项指标稍微偏高，按医生叮嘱按时吃药复诊就好，不用担心。",
+      "voice": "Microsoft Huihui Desktop",
+      "voiceRate": -2,
+      "durationSec": 19.39,
+      "sampleRate": 22050,
+      "channels": 1,
+      "bitsPerSample": 16,
+      "peak": 0.8959,
+      "rms": 0.08164,
+      "silentCheck": "pass",
+      "sha256": "6285bce056962d1b7075ec33b780f435a937860bb8348f3ebae8ea5f95ea4e07"
+    },
+    {
+      "id": "ringtone",
+      "label": "来电提示音",
+      "file": "ringtone.wav",
+      "format": "wav",
+      "mime": "audio/wav",
+      "bytes": 264644,
+      "over10KB": true,
+      "engine": "node-pcm-synth",
+      "text": "纯 Node PCM 合成：C5-E5-G5-C6 柔和琶音 + C4 垫音，3 秒，首尾淡入淡出",
+      "spec": "3s / 44100Hz / 16bit / mono / 柔和琶音",
+      "loudnessProfile": "gentle (peak≈0.34, fade-in 60ms, fade-out 420ms)",
+      "durationSec": 3,
+      "sampleRate": 44100,
+      "channels": 1,
+      "bitsPerSample": 16,
+      "peak": 0.34,
+      "rms": 0.09336,
+      "silentCheck": "pass",
+      "sha256": "06340422e84d1a226297f48dfd20d5c3a4f5a1da3a8f842af7f2798a7b8aa7f6"
+    }
+  ]
+}

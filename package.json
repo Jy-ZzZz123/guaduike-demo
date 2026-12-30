@@ -1,0 +1,11 @@
+{
+  "name": "guaduike-elder-link",
+  "version": "6.2.2",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

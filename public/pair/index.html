@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>挂对科 · 适老就医双端协同中枢</title>
+<link rel="icon" href="/v5-assets/icon.svg" type="image/svg+xml">
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #18352F 0%, #0E1917 56%, #0A1210 100%);
+    color: #F4F8F6;
+    font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 8px 16px;
+    background: rgba(13, 33, 29, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .toolbar__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-right: 10px;
+  }
+  .toolbar__emblem {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    flex: none;
+  }
+  .toolbar__emblem svg {
+    width: 34px;
+    height: 34px;
+    display: block;
+  }
+  .toolbar__title {
+    font-size: 16px;
+    font-weight: 800;
+    color: #F4F8F6;
+    letter-spacing: 0.01em;
+  }
+  .toolbar__tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.18);
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    color: #FDE68A;
+  }
+  .toolbtn {
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 11px;
+    padding: 9px 15px;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    background: #1F3E37;
+    color: #F4F8F6;
+    transition: transform 0.12s ease, background 0.16s ease;
+  }
+  .toolbtn:active {
+    transform: scale(0.97);
+  }
+  .toolbtn--reset {
+    background: #C92A2A;
+    border-color: rgba(255, 255, 255, 0.18);
+    color: #FFFFFF;
+  }
+  .toolbtn--blind[aria-pressed="true"] {
+    background: #CA8A04;
+    border-color: #FACC15;
+    color: #FFFFFF;
+  }
+  .toolbtn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    font-size: 12.5px;
+    color: #D2E4DD;
+    margin-left: 4px;
+  }
+  .status__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #29C478;
+    box-shadow: 0 0 0 3px rgba(41, 196, 120, 0.24);
+  }
+  .flow-guide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 6px 14px;
+    background: rgba(16, 42, 36, 0.78);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 12.5px;
+    color: #CDE6DC;
+  }
+  .flow-guide__label {
+    font-weight: 800;
+    color: #FCD34D;
+    margin-right: 4px;
+  }
+  .flow-guide__step {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    font-weight: 650;
+  }
+  .flow-guide__num {
+    display: inline-grid;
+    place-items: center;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: #F59E0B;
+    color: #1F1600;
+    font-size: 11px;
+    font-weight: 900;
+  }
+  .flow-guide__sep {
+    color: #7FA799;
+    font-weight: 800;
+  }
+  .stage {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 28px;
+    padding: 12px 18px 20px;
+    overflow-x: auto;
+  }
+  .phone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    flex: 0 0 auto;
+  }
+  .phone__meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .phone__label {
+    font-size: 14px;
+    font-weight: 800;
+    color: #E7F2ED;
+  }
+  .phone__hint {
+    font-size: 12px;
+    color: #A7C2B8;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+  }
+  .phone__frame {
+    box-sizing: content-box;
+    width: 390px;
+    height: 844px;
+    border: 8px solid #263A35;
+    border-radius: 34px;
+    background: #FFFFFF;
+    box-shadow: 0 26px 60px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.12);
+    display: block;
+  }
+</style>
+</head>
+<body>
+<header class="toolbar">
+  <span class="toolbar__brand">
+    <span class="toolbar__emblem" aria-hidden="true">
+      <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="pairShieldGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0B3F36"/>
+            <stop offset="100%" stop-color="#1E8572"/>
+          </linearGradient>
+          <linearGradient id="pairAmberGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#F59E0B"/>
+            <stop offset="100%" stop-color="#FCD34D"/>
+          </linearGradient>
+        </defs>
+        <path d="M20 3.2L6.8 8.6v10.2c0 8.8 5.6 15.8 13.2 18.2 7.6-2.4 13.2-9.4 13.2-18.2V8.6L20 3.2z" fill="url(#pairShieldGrad)" stroke="#FBBF24" stroke-width="1.5"/>
+        <path d="M20 7.2L10.4 11.1v7.4c0 6.3 3.9 11.6 9.6 13.5" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.2" stroke-linecap="round"/>
+        <circle cx="16.4" cy="19.6" r="4.8" fill="none" stroke="url(#pairAmberGrad)" stroke-width="2.4"/>
+        <circle cx="23.6" cy="19.6" r="4.8" fill="none" stroke="#FFFFFF" stroke-width="2.2" opacity="0.92"/>
+        <path d="M20 27.6c-2.5-1.7-4.8-3.8-4.8-6.4 0-1.5 1.1-2.6 2.5-2.6 1 0 1.8.5 2.3 1.3.5-.8 1.3-1.3 2.3-1.3 1.4 0 2.5 1.1 2.5 2.6 0 2.6-2.3 4.7-4.8 6.4z" fill="url(#pairAmberGrad)"/>
+      </svg>
+    </span>
+    <span class="toolbar__title">挂对科 · 适老就医双端协同中枢</span>
+    <span class="toolbar__tag">V5.1 免Key语义 · 跨端协同</span>
+  </span>
+  <button type="button" class="toolbtn toolbtn--reset" id="resetBtn">一键重置演示态</button>
+  <button type="button" class="toolbtn toolbtn--blind" id="blindBtn" aria-pressed="false">遮字自检开关：关</button>
+  <a class="toolbtn" href="/hospital" target="_blank" rel="noopener" style="text-decoration:none">模拟医院演示台</a>
+  <span class="status" id="statusWrap" role="status"><span class="status__dot" aria-hidden="true"></span><span id="statusText">就绪 · 挂对科双端同源实时联动</span></span>
+</header>
+
+<div class="flow-guide" role="region" aria-label="挂对科 30 秒高光协同链路">
+  <span class="flow-guide__label">挂对科 · 30 秒协同链路</span>
+  <span class="flow-guide__step"><span class="flow-guide__num">1</span>老人「说一句」大白话托付</span>
+  <span class="flow-guide__sep" aria-hidden="true">›</span>
+  <span class="flow-guide__step"><span class="flow-guide__num">2</span>家属中枢一键批复同步</span>
+  <span class="flow-guide__sep" aria-hidden="true">›</span>
+  <span class="flow-guide__step"><span class="flow-guide__num">3</span>老人端即时播报与路线同步</span>
+</div>
+
+<main class="stage">
+  <section class="phone" aria-label="老人端">
+    <div class="phone__meta">
+      <span class="phone__label">挂对科 · 老人大字极简版</span>
+      <span class="phone__hint">390×844 · 说一句托付 · 问路与播报</span>
+    </div>
+    <iframe class="phone__frame" id="elderFrame" src="/elder?token=demo-elder-001" title="挂对科老人端"></iframe>
+  </section>
+
+  <section class="phone" aria-label="家属端">
+    <div class="phone__meta">
+      <span class="phone__label">挂对科 · 家属协同中枢</span>
+      <span class="phone__hint">390×844 · 免Key中文语义 · 一键批复</span>
+    </div>
+    <iframe class="phone__frame" id="familyFrame" src="/family?token=demo-member-admin" title="挂对科家属端"></iframe>
+  </section>
+</main>
+
+<script>
+(() => {
+  'use strict';
+
+  const ELDER_URL = '/elder?token=demo-elder-001';
+  const FAMILY_URL = '/family?token=demo-member-admin';
+  const STYLE_ID = 'pair-blind-test-style';
+
+  const resetBtn = document.getElementById('resetBtn');
+  const blindBtn = document.getElementById('blindBtn');
+  const statusText = document.getElementById('statusText');
+  const elderFrame = document.getElementById('elderFrame');
+  const familyFrame = document.getElementById('familyFrame');
+
+  let blindMode = false;
+
+  function applyBlindMode() {
+    try {
+      const doc = elderFrame.contentDocument;
+      if (!doc || !doc.head) return;
+      const existing = doc.getElementById(STYLE_ID);
+      if (blindMode) {
+        if (!existing) {
+          const style = doc.createElement('style');
+          style.id = STYLE_ID;
+          style.textContent = '* { font-size: 0 !important; }';
+          doc.head.appendChild(style);
+        }
+      } else if (existing) {
+        existing.remove();
+      }
+    } catch (_e) {
+      statusText.textContent = '无法注入遮字样式';
+    }
+  }
+
+  elderFrame.addEventListener('load', () => {
+    if (blindMode) applyBlindMode();
+  });
+
+  blindBtn.addEventListener('click', () => {
+    blindMode = !blindMode;
+    blindBtn.setAttribute('aria-pressed', String(blindMode));
+    blindBtn.textContent = blindMode ? '遮字自检开关：开' : '遮字自检开关：关';
+    applyBlindMode();
+    statusText.textContent = blindMode ? '已注入 font-size: 0 到左侧老人端' : '已恢复左侧老人端文字';
+  });
+
+  resetBtn.addEventListener('click', async () => {
+    resetBtn.disabled = true;
+    statusText.textContent = '正在重置演示态…';
+    try {
+      const res = await fetch('/api/demo/reset', { method: 'POST', cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const bust = '&_r=' + Date.now();
+      elderFrame.src = ELDER_URL + bust;
+      familyFrame.src = FAMILY_URL + bust;
+      statusText.textContent = '已重置演示态并刷新双端协同画面';
+    } catch (_e) {
+      statusText.textContent = '重置失败，请重试';
+    } finally {
+      resetBtn.disabled = false;
+    }
+  });
+})();
+</script>
+</body>
+</html>
